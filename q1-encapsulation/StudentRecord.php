@@ -7,20 +7,19 @@ declare(strict_types=1);
 
 class StudentRecord
 {
-    public readonly string $studentId;
-    private string $name;
-    private array $scores = [];
+        private array $scores = [];
 
-    public function __construct(string $studentId, string $name)
-    {
-        if (!preg_match('/^[0-9]{8}$/', $studentId)) {
+    public function __construct(
+        public readonly string $studentId,
+        private string $name
+    ) {
+        if (!preg_match('/^[0-9]{8}$/', $this->studentId)) {
             throw new InvalidArgumentException("Student ID must contain exactly 8 digits.");
         }
 
-        $this->studentId = $studentId;
-        $this->setName($name);
+        $this->setName($this->name);
     }
-
+    
     public function setName(string $name): void
     {
         $name = trim($name);
