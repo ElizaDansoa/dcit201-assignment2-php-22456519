@@ -106,6 +106,62 @@ I would create a new GiftVoucher class that implements the PaymentMethod interfa
 
 I would not need to change the existing checkout() function or the other payment classes. The new class would work with the existing checkout() function because it implements the PaymentMethod interface.
 
+
+## Question 4 – Abstraction (Report Exporters)
+
+### How to run
+```bash
+cd q4-abstraction
+php index.php
+```
+
+### Output
+
+```text
+===== CSV REPORT =====
+
+Student,Student ID,Score
+Ama,22456519,85
+Kojo,22456520,76
+Abena,22456521,92
+Records: 3
+Generated on 2026-12-28
+
+===== MARKDOWN REPORT =====
+
+# Lab Scores
+
+| Student | Student ID | Score |
+| --- | --- | --- |
+| Ama | 22456519 | 85 |
+| Kojo | 22456520 | 76 |
+| Abena | 22456521 | 92 |
+Records: 3
+Generated on 2026-12-28
+
+===== SAVING REPORTS =====
+CSV saved to: output/lab-scores.csv
+Markdown saved to: output/lab-scores-markdown.md
+
+===== ABSTRACT CLASS TEST =====
+Error: Cannot instantiate abstract class ReportExporter
+```
+
+### Why is export() final while formatHeader() and formatRow() are abstract?
+
+The export() method is final because all report exporters should follow the same steps when generating a report. These steps include creating the header, adding the rows, and displaying the footer. Making it final prevents child classes from changing this process.
+
+The formatHeader() and formatRow() methods are abstract because different report formats display information differently. For example, CSV uses commas to separate values, while Markdown uses tables. Each child class must provide its own implementation.
+
+### Difference between an interface, an abstract class, and a trait
+
+An interface defines methods that a class must implement. In this assignment, the Exportable interface ensures that every exporter has an export() method and a getFileExtension() method.
+
+An abstract class provides shared properties and methods for related classes. ReportExporter contains the common export process and leaves some formatting methods for its child classes to implement.
+
+A trait allows reusable methods to be shared among classes without requiring inheritance. The Timestampable trait provides the stamp() method for displaying the report generation date.
+
+
 ## AI Tool usage
 
 I used ChatGPT as an AI learning assistant to understand the assignment requirements, receive guidance on writing and testing PHP code, troubleshoot errors, and understand the concepts of object-oriented programming.
