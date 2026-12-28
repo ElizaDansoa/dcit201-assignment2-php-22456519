@@ -4,7 +4,7 @@
 
 **Student ID:** 22456519
 
-**GitHub Repository:** [Paste your public GitHub repository link here]
+**GitHub Repository:** https://github.com/ElizaDansoa/dcit201-assignment2-php-22456519.git
 
 ---
 
