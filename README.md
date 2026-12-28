@@ -76,6 +76,22 @@ The studentId is public readonly because it needs to be accessible outside the c
 
 ---
 
+### Question 2 – Inheritance
+
+**1. Why can SmartPhone use `$this->name` but not `$this->sku`?**
+
+SmartPhone can access `$this->name` because the name property is declared as protected in the Product class. Protected properties can be accessed by the class itself and its child classes. However, SmartPhone cannot directly access `$this->sku` because it is declared private. Private properties can only be accessed inside the class where they are declared. SmartPhone can still retrieve the SKU using the public `getSku()` method.
+
+**2. Why can't FoodItem override getSku()?**
+
+The `getSku()` method is declared as final in the Product class. In PHP, a final method cannot be overridden by a child class. When I tried to define `getSku()` again inside FoodItem, PHP produced this error:
+
+```text
+Fatal error: Cannot override final method Product::getSku()
+```
+
+This shows that the final keyword prevents child classes from changing the implementation of the method.
+
 ## AI Tool usage
 
 I used ChatGPT as an AI learning assistant to understand the assignment requirements, receive guidance on writing and testing PHP code, troubleshoot errors, and understand the concepts of object-oriented programming.
