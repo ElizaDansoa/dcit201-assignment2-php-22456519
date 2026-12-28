@@ -92,6 +92,20 @@ Fatal error: Cannot override final method Product::getSku()
 
 This shows that the final keyword prevents child classes from changing the implementation of the method.
 
+### Question 3 – Polymorphism
+
+**1. How does checkout() give a different result for each object although its code never changes?**
+
+The checkout() function uses polymorphism through the PaymentMethod interface. All four payment classes implement the same interface, but each class provides its own implementation of getName() and getFee(). When checkout() receives a payment object, PHP automatically calls the methods belonging to that particular object. This allows the same function to produce different results without checking the type of payment method.
+
+**2. What would I need to add to support a new payment type such as a gift voucher?**
+
+I would create a new GiftVoucher class that implements the PaymentMethod interface. The class would provide its own getName() and getFee() methods based on the gift voucher's requirements.
+
+**What would I not need to change?**
+
+I would not need to change the existing checkout() function or the other payment classes. The new class would work with the existing checkout() function because it implements the PaymentMethod interface.
+
 ## AI Tool usage
 
 I used ChatGPT as an AI learning assistant to understand the assignment requirements, receive guidance on writing and testing PHP code, troubleshoot errors, and understand the concepts of object-oriented programming.
