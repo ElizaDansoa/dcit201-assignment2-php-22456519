@@ -76,13 +76,50 @@ The studentId is public readonly because it needs to be accessible outside the c
 
 ---
 
-### Question 2 – Inheritance
 
-**1. Why can SmartPhone use `$this->name` but not `$this->sku`?**
+## Question 2 – Inheritance (Campus Shop Products)
+
+### How to run
+
+```bash
+cd q2-inheritance
+php index.php
+```
+
+### Program Output
+
+```text
+===== CAMPUS SHOP PRODUCTS =====
+
+Food Items:
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expiry Date: 2025-10-15
+Milk 1L (FD-002) - GHS 25.00 | Expiry Date: 2027-06-30
+
+Expiry Checks:
+Jasmine Rice expired? bool(true)
+Milk 1L expired? bool(false)
+
+Electronic Item:
+Laptop (EL-001) - GHS 5500.00 | Warranty: 24 months
+
+Smartphone:
+Samsung Galaxy (SP-001) - GHS 4200.00 | Warranty: 12 months | Storage: 256GB
+
+Applying 10% discount to smartphone...
+Samsung Galaxy (SP-001) - GHS 3780.00 | Warranty: 12 months | Storage: 256GB
+
+Inheritance Checks:
+bool(true)
+SmartPhone parent class: ElectronicItem
+ElectronicItem parent class: Product
+Is SmartPhone a Product? bool(true)
+```
+
+** 1. Why can SmartPhone use `$this->name` but not `$this->sku`?
 
 SmartPhone can access `$this->name` because the name property is declared as protected in the Product class. Protected properties can be accessed by the class itself and its child classes. However, SmartPhone cannot directly access `$this->sku` because it is declared private. Private properties can only be accessed inside the class where they are declared. SmartPhone can still retrieve the SKU using the public `getSku()` method.
 
-**2. Why can't FoodItem override getSku()?**
+** 2. Why can't FoodItem override getSku()?
 
 The `getSku()` method is declared as final in the Product class. In PHP, a final method cannot be overridden by a child class. When I tried to define `getSku()` again inside FoodItem, PHP produced this error:
 
@@ -92,19 +129,46 @@ Fatal error: Cannot override final method Product::getSku()
 
 This shows that the final keyword prevents child classes from changing the implementation of the method.
 
-### Question 3 – Polymorphism
 
-**1. How does checkout() give a different result for each object although its code never changes?**
+
+
+## Question 3 – Polymorphism (Campus Shop Checkout)
+
+### How to run
+
+```bash
+cd q3-polymorphism
+php index.php
+```
+
+### Program Output
+
+```text
+===== CAMPUS SHOP CHECKOUT =====
+
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: GCB Bank Transfer | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total Fees: GHS 10.50
+
+Testing invalid mobile money number:
+Error: Phone number must contain exactly 10 digits and start with 0.
+```
+
+### 1. How does checkout() give a different result for each object although its code never changes?
 
 The checkout() function uses polymorphism through the PaymentMethod interface. All four payment classes implement the same interface, but each class provides its own implementation of getName() and getFee(). When checkout() receives a payment object, PHP automatically calls the methods belonging to that particular object. This allows the same function to produce different results without checking the type of payment method.
 
-**2. What would I need to add to support a new payment type such as a gift voucher?**
+### 2. What would I need to add to support a new payment type such as a gift voucher?
 
 I would create a new GiftVoucher class that implements the PaymentMethod interface. The class would provide its own getName() and getFee() methods based on the gift voucher's requirements.
 
 **What would I not need to change?**
 
 I would not need to change the existing checkout() function or the other payment classes. The new class would work with the existing checkout() function because it implements the PaymentMethod interface.
+
 
 
 ## Question 4 – Abstraction (Report Exporters)
